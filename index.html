@@ -2,225 +2,927 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Kho lưu trữ XCP</title>
-<meta name="claude:search" content="Trang web tư liệu hư cấu kiểu hồ sơ mật, lưu trữ các thực thể XCP. Người xem tìm, lọc theo phân loại và mở từng hồ sơ. Giao diện như cặp hồ sơ giấy có con dấu.">
+<title>Kho lưu trữ XCP — Hồ sơ mật</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#c9ced1;--paper:#f7f8f6;--ink:#161a1d;--mute:#56616a;--line:#8b959c;--red:#a8161d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101518;--paper:#1b2226;--ink:#e3e8ea;--mute:#96a3ab;--line:#4b585f;--red:#ff6b6b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101518;--paper:#1b2226;--ink:#e3e8ea;--mute:#96a3ab;--line:#4b585f;--red:#ff6b6b;color-scheme:dark}
+:root{
+  --bg:#d4d0c5;
+  --paper:#faf8f2;
+  --paper-alt:#f0ece0;
+  --ink:#181b1e;
+  --mute:#5b6268;
+  --line:#9b9688;
+  --red:#a6141a;
+  --red-soft:rgba(166,20,26,.08);
+  --safe:#1f6f43;
+  --euclid:#b36b00;
+  --keter:#a6141a;
+  --shadow:0 8px 24px rgba(0,0,0,.08);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0d1012;
+  --paper:#151a1d;
+  --paper-alt:#1c2327;
+  --ink:#e4e9ec;
+  --mute:#8e9ca4;
+  --line:#364249;
+  --red:#ff5a5f;
+  --red-soft:rgba(255,90,95,.12);
+  --safe:#45b879;
+  --euclid:#f0a830;
+  --keter:#ff5a5f;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
-.wrap{max-width:780px;margin:auto;padding:24px 16px 48px}
-header{display:flex;gap:16px;align-items:center;border-bottom:4px solid var(--ink);padding-bottom:16px}
-header svg{width:64px;height:64px;flex:none}
-h1{margin:0;font-size:2rem;font-weight:800;line-height:1.15}
-header p{margin:4px 0 0;color:var(--mute)}
-main{background:var(--paper);padding:24px 20px;margin-top:24px;border:1px solid var(--line)}
-input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:8px 10px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input{flex:1;min-width:180px}
-ul{list-style:none;margin:16px 0 0;padding:0}
-li a{display:flex;gap:12px;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-li a:hover{background:var(--bg)}
-.id{font:700 1rem "Courier Prime",monospace;min-width:80px}
-.name{flex:1}
-.cls{font-weight:600;color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-h2{margin:8px 0 0;font:700 1.7rem "Courier Prime",monospace}
-h3{margin:24px 0 4px;font-size:1.05rem;border-bottom:1px solid var(--line)}
-.stamp{display:inline-block;border:3px double var(--red);color:var(--red);padding:4px 14px;font-weight:800;transform:rotate(-3deg);margin:12px 0}
-.back{color:var(--ink)}
-p{white-space:pre-line}
-img.photo{display:block;max-width:100%;max-height:420px;margin:12px 0;border:1px solid var(--line)}
-button{font:inherit;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 14px}
-#admin{background:var(--paper);border:2px solid var(--red);padding:16px;margin-top:16px}
-#admin form{display:grid;gap:8px}#admin input,#admin select,#admin textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:8px 10px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.65 "Be Vietnam Pro",system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.mono{font-family:"Courier Prime",monospace}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+
+/* Top classified strip */
+.classified-bar{
+  background:var(--ink);
+  color:var(--paper);
+  font:700 12px/1 "Courier Prime",monospace;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-align:center;
+  padding:8px 12px;
+  border-radius:4px 4px 0 0;
+}
+
+/* Header */
+header{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:none;
+  padding:20px 24px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:54px;height:54px;flex:none}
+.brand h1{margin:0;font-size:1.65rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.brand p{margin:4px 0 0;color:var(--mute);font-size:.88rem}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Buttons & Inputs */
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{
+  cursor:pointer;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  padding:8px 14px;
+  border-radius:3px;
+  font-weight:600;
+  font-size:.9rem;
+  transition:.15s;
+}
+button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+button.primary:hover{opacity:.9;background:var(--red);color:#fff}
+button.danger{color:var(--red);border-color:var(--red)}
+button.danger:hover{background:var(--red);color:#fff}
+input,select,textarea{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:9px 11px;
+  border-radius:3px;
+}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
-.bar{text-align:right;margin-top:12px}
-@media (max-width:600px){
-.wrap{padding:16px 10px 32px}
-header{gap:12px}header svg{width:44px;height:44px}
-h1{font-size:1.45rem}header p{font-size:.85rem}
-main{padding:16px 12px;margin-top:12px}
-button,input,select{min-height:44px}
-.bar button,#admin button,#view button,#auth input,#auth button{width:100%}
-#view button{margin-bottom:8px}
-#admin{padding:12px}
-.tools input,.tools select{flex:1 1 100%;min-width:0}
-li a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 4px}
-.name{font-weight:600}
-li a span:nth-child(n+3){font-size:.85rem}
-img.photo{width:100%;max-height:none;height:auto}
-input[type=file]{max-width:100%}
-h2,h3,p,.name{overflow-wrap:anywhere}
+
+/* Status & Auth */
+#msg{
+  display:block;
+  margin-top:10px;
+  font:700 .88rem "Courier Prime",monospace;
+  color:var(--red);
+  min-height:1.2em;
+}
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:18px 20px;
+  margin-top:16px;
+  box-shadow:var(--shadow);
+}
+#auth{display:flex;gap:8px;flex-wrap:wrap}
+#auth input{flex:1;min-width:160px}
+#admin{border:2px solid var(--red)}
+#admin form{display:grid;gap:10px}
+#admin label{font-size:.88rem;color:var(--mute);display:grid;gap:4px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Main dossier sheet */
+main{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:26px 24px;
+  margin-top:18px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+
+/* Search & Filter toolbar */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tools input{flex:1;min-width:200px}
+.stats-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+  font:700 .8rem "Courier Prime",monospace;
+  color:var(--mute);
+}
+.stats-row span{
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  padding:4px 10px;
+  border-radius:2px;
+}
+
+/* Entity list cards */
+ul.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.list li a{
+  display:grid;
+  grid-template-columns:108px 1fr auto;
+  gap:6px 14px;
+  align-items:center;
+  padding:14px 16px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  border-left:4px solid var(--ink);
+  color:inherit;
+  text-decoration:none;
+  transition:.15s;
+}
+ul.list li a:hover{
+  transform:translateX(3px);
+  border-color:var(--ink);
+  background:var(--paper);
+}
+.e-id{font:700 1.05rem "Courier Prime",monospace}
+.e-name{font-weight:700}
+.e-sub{grid-column:2/3;font-size:.82rem;color:var(--mute)}
+.e-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.badge{
+  display:inline-block;
+  font:700 .75rem "Courier Prime",monospace;
+  padding:3px 8px;
+  border:1px solid currentColor;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.b-safe{color:var(--safe)}
+.b-euclid{color:var(--euclid)}
+.b-keter{color:var(--keter)}
+.b-unknown{color:var(--mute)}
+.signed-pill{
+  font:700 .7rem "Courier Prime",monospace;
+  color:var(--safe);
+}
+
+/* Detail view */
+.doc-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:14px;
+  margin-bottom:16px;
+}
+.doc-id{margin:10px 0 2px;font:700 2rem "Courier Prime",monospace;line-height:1.1}
+.doc-title{font-size:1.15rem;font-weight:700;color:var(--mute)}
+.stamp{
+  border:3px double var(--red);
+  color:var(--red);
+  background:var(--red-soft);
+  padding:6px 16px;
+  font:800 1rem "Courier Prime",monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  transform:rotate(-3deg);
+  margin-top:8px;
+}
+.stamp.safe{border-color:var(--safe);color:var(--safe);background:rgba(31,111,67,.08)}
+.stamp.euclid{border-color:var(--euclid);color:var(--euclid);background:rgba(179,107,0,.08)}
+.section-head{
+  margin:22px 0 8px;
+  font:700 .95rem "Courier Prime",monospace;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  border-bottom:1px solid var(--line);
+  padding-bottom:4px;
+}
+p.pre{white-space:pre-line;margin:6px 0}
+img.photo{
+  display:block;
+  max-width:100%;
+  max-height:420px;
+  margin:12px 0;
+  border:1px solid var(--line);
+  padding:4px;
+  background:#fff;
+}
+.meta-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+  margin:14px 0;
+  padding:12px 14px;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+}
+.meta-box strong{display:block;font:700 .72rem "Courier Prime",monospace;color:var(--mute);text-transform:uppercase}
+
+/* Signature block */
+.sig-section{
+  margin-top:26px;
+  padding:18px;
+  background:var(--paper-alt);
+  border:1px dashed var(--line);
+}
+.sig-pad-wrap{
+  margin:10px 0;
+  border:1px solid var(--line);
+  background:#fff;
+  position:relative;
+  touch-action:none;
+}
+#sigCanvas{
+  display:block;
+  width:100%;
+  height:160px;
+  cursor:crosshair;
+}
+.sig-hint{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#9aa2a8;
+  font:700 .85rem "Courier Prime",monospace;
+  pointer-events:none;
+}
+.sig-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sig-controls input{flex:1;min-width:190px}
+.sig-record{
+  margin-top:12px;
+  padding:12px 14px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.sig-record img{
+  max-height:76px;
+  max-width:240px;
+  background:#fff;
+  border:1px solid var(--line);
+  padding:2px;
+}
+.sig-verified{
+  display:inline-block;
+  font:700 .72rem "Courier Prime",monospace;
+  color:var(--safe);
+  border:1px solid var(--safe);
+  padding:2px 6px;
+  margin-bottom:4px;
+}
+
+/* Info grid at bottom of list */
+.legend-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:26px;
+  padding-top:16px;
+  border-top:2px solid var(--line);
+}
+.legend-box{
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  padding:14px;
+  font-size:.88rem;
+}
+.legend-box h3{margin:0 0 8px;font:700 .9rem "Courier Prime",monospace;text-transform:uppercase}
+.legend-box p{margin:6px 0}
+
+@media (max-width:640px){
+  .wrap{padding:12px 10px 36px}
+  header{padding:14px 16px}
+  main{padding:18px 14px}
+  .admin-grid,.legend-grid{grid-template-columns:1fr}
+  ul.list li a{grid-template-columns:1fr auto;gap:4px 10px}
+  .e-sub{grid-column:1/3}
+  button,input,select{min-height:42px}
+  .header-actions{width:100%}
+  .header-actions button{flex:1}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M32 3 57 18v28L32 61 7 46V18Z"/><path d="m21 21 22 22m0-22L21 43"/></svg>
-<div><h1>Kho lưu trữ XCP</h1><p>Hồ sơ các thực thể dị thường. Chỉ nhân sự được cấp phép.</p></div>
-</header>
-<div class="bar"><button id="login" type="button">Đăng nhập admin</button> <span id="msg" role="status"></span></div>
-<form id="auth" hidden style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-<input name="u" placeholder="Tên đăng nhập" aria-label="Tên đăng nhập" autocomplete="username" required>
-<input name="p" type="password" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="current-password" required>
-<button>Vào</button>
-</form>
-<section id="admin" hidden>
-<form id="add">
-<strong>Thêm thực thể</strong>
-<input name="id" placeholder="Mã số, ví dụ XCP-001" aria-label="Mã số" required pattern="[Xx][Cc][Pp]-[0-9]{3,}">
-<input name="name" placeholder="Tên" aria-label="Tên" required maxlength="120">
-<select name="cls" aria-label="Phân loại"></select>
-<select name="danger" aria-label="Độ nguy hiểm"></select>
-<textarea name="containment" rows="3" placeholder="Quy trình quản thúc" aria-label="Quy trình quản thúc"></textarea>
-<textarea name="description" rows="4" placeholder="Mô tả" aria-label="Mô tả"></textarea>
-<textarea name="notes" rows="2" placeholder="Ghi chú" aria-label="Ghi chú"></textarea>
-<label>Hình ảnh (không bắt buộc) <input name="photo" type="file" accept="image/*"></label>
-<button>Lưu hồ sơ</button>
-<button id="cancel" type="button" hidden>Hủy sửa</button>
-</form>
-</section>
-<main id="view">Đang tải hồ sơ…</main>
+  <div class="classified-bar">TÀI LIỆU MẬT // CHỈ DÀNH CHO NHÂN SỰ ĐƯỢC CẤP PHÉP // KHO LƯU TRỮ XCP</div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+        <path d="M32 3 57 18v28L32 61 7 46V18Z"/>
+        <path d="m21 21 22 22m0-22L21 43"/>
+      </svg>
+      <div>
+        <h1>Kho lưu trữ XCP</h1>
+        <p>Hồ sơ các thực thể dị thường — Phiên bản độc lập (GitHub Pages)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="themeBtn" type="button">Giao diện tối</button>
+      <button id="login" type="button">Đăng nhập admin</button>
+    </div>
+  </header>
+
+  <span id="msg" role="status"></span>
+
+  <form id="auth" class="panel" hidden>
+    <input name="u" placeholder="Tên đăng nhập" aria-label="Tên đăng nhập" autocomplete="username" required>
+    <input name="p" type="password" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="current-password" required>
+    <button class="primary" type="submit">Vào hệ thống</button>
+  </form>
+
+  <section id="admin" class="panel" hidden>
+    <form id="add">
+      <strong style="font-family:'Courier Prime',monospace;font-size:1.05rem">THÊM / CHỈNH SỬA HỒ SƠ THỰC THỂ</strong>
+      <div class="admin-grid">
+        <label>Mã số *<input name="id" placeholder="Ví dụ: XCP-004" required pattern="[Xx][Cc][Pp]-[0-9]{3,}"></label>
+        <label>Tên thực thể *<input name="name" placeholder="Tên gọi ngắn gọn" required maxlength="120"></label>
+      </div>
+      <div class="admin-grid">
+        <label>Phân loại quản thúc<select name="cls"></select></label>
+        <label>Độ nguy hiểm<select name="danger"></select></label>
+      </div>
+      <label>Quy trình quản thúc đặc biệt<textarea name="containment" rows="3" placeholder="Mô tả cách quản thúc..."></textarea></label>
+      <label>Mô tả thực thể<textarea name="description" rows="4" placeholder="Mô tả đặc điểm, hành vi..."></textarea></label>
+      <label>Ghi chú / Phụ lục<textarea name="notes" rows="2" placeholder="Ghi chú bổ sung..."></textarea></label>
+      <label>Hình ảnh đính kèm (tùy chọn)<input name="photo" type="file" accept="image/*"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" type="submit">Lưu hồ sơ</button>
+        <button id="cancel" type="button" hidden>Hủy sửa</button>
+        <button id="exportBtn" type="button">Xuất sao lưu JSON</button>
+        <label style="display:inline-flex;align-items:center;cursor:pointer">
+          <input id="importInput" type="file" accept="application/json" hidden>
+          <span style="padding:8px 14px;border:1px solid var(--line);background:var(--paper-alt);border-radius:3px;font-weight:600;font-size:.9rem">Nhập JSON</span>
+        </label>
+      </div>
+    </form>
+  </section>
+
+  <main id="view">Đang khởi tạo hồ sơ…</main>
 </div>
+
 <script>
-const CLASSES=["An toàn","Euclid","Keter","Chưa phân loại"];
-const $=i=>document.getElementById(i), view=$("view"), form=$("add");
-const DANGER={
-  "Chưa đánh giá":"Chưa đủ dữ liệu để đánh giá.",
-  "Thấp":"Gần như vô hại, rủi ro chỉ ở mức nhẹ.",
-  "Trung bình":"Có thể gây thương tích nếu tiếp xúc sai cách.",
-  "Cao":"Có thể gây chết người, chỉ nhân sự được huấn luyện mới được tiếp cận.",
-  "Cực kỳ nguy hiểm":"Đe dọa nhiều người, có thể gây thảm họa diện rộng nếu thoát ra."
+const STORAGE_KEY = "xcp_archive_data_v1";
+const THEME_KEY = "xcp_archive_theme";
+const ADMIN_HASH = "24fce66404a439a05ceb9324655c5b6f90f4a3cd388960aaf48604c3c8981b9b";
+
+const CLASSES = ["An toàn", "Euclid", "Keter", "Chưa phân loại"];
+const DANGER = {
+  "Chưa đánh giá": "Chưa đủ dữ liệu để đánh giá.",
+  "Thấp": "Gần như vô hại, rủi ro chỉ ở mức nhẹ.",
+  "Trung bình": "Có thể gây thương tích nếu tiếp xúc sai cách.",
+  "Cao": "Có thể gây chết người, chỉ nhân sự được huấn luyện mới được tiếp cận.",
+  "Cực kỳ nguy hiểm": "Đe dọa nhiều người, có thể gây thảm họa diện rộng nếu thoát ra."
 };
-const INFO={
-  "An toàn":"Đã được hiểu đủ rõ và quản thúc ổn định. Vẫn có thể nguy hiểm nếu bị kích hoạt.",
-  "Euclid":"Khó đoán, chưa được hiểu hết, cần theo dõi thường xuyên. Thường là thực thể có ý thức.",
-  "Keter":"Cực kỳ khó quản thúc, dễ thoát ra, cần quy trình phức tạp và nhiều nguồn lực.",
-  "Chưa phân loại":"Đang chờ nghiên cứu để xếp mức."
+const INFO = {
+  "An toàn": "Đã được hiểu đủ rõ và quản thúc ổn định. Vẫn có thể nguy hiểm nếu bị kích hoạt.",
+  "Euclid": "Khó đoán, chưa được hiểu hết, cần theo dõi thường xuyên. Thường là thực thể có ý thức.",
+  "Keter": "Cực kỳ khó quản thúc, dễ thoát ra, cần quy trình phức tạp và nhiều nguồn lực.",
+  "Chưa phân loại": "Đang chờ nghiên cứu để xếp mức."
 };
-let editing="", items=[], db=null, isAdmin=false, adminOn=false, loaded=false, assets=null, q="", c="", armed="";
-function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
-CLASSES.forEach(x=>form.cls.add(new Option(x,x)));
-Object.keys(DANGER).forEach(x=>form.danger.add(new Option(x,x,x==="Chưa đánh giá",x==="Chưa đánh giá")));
-const say=t=>$("msg").textContent=t;
-function list(){
-  view.textContent="";
-  const tools=el("div","","tools"),input=el("input"),sel=el("select"),ul=el("ul");
-  input.type="search";input.placeholder="Tìm mã số hoặc tên";input.value=q;input.setAttribute("aria-label","Tìm thực thể");
-  sel.setAttribute("aria-label","Lọc theo phân loại");
-  sel.add(new Option("Mọi phân loại",""));CLASSES.forEach(x=>sel.add(new Option(x,x)));sel.value=c;
-  function draw(){
-    ul.textContent="";
-    const found=items.filter(e=>(!c||e.cls===c)&&(e.id+" "+e.name).toLowerCase().includes(q.toLowerCase()));
-    found.forEach(e=>{const li=el("li"),a=el("a");a.href="#"+e.id;a.append(el("span",e.id,"id"),el("span",e.name,"name"),el("span",e.cls,"cls"),el("span","Nguy hiểm: "+(e.danger||"Chưa đánh giá")));li.append(a);ul.append(li)});
-    if(!found.length)ul.append(el("li",items.length?"Không có hồ sơ nào khớp.":"Kho chưa có hồ sơ nào."));
+
+const SEED_DATA = [
+  {
+    id: "XCP-001",
+    name: "Chiếc đồng hồ chạy ngược",
+    cls: "An toàn",
+    danger: "Thấp",
+    containment: "Cất giữ trong tủ kính khóa từ tại Khu Lưu Trữ B-2. Không đặt gần thiết bị đo thời gian nguyên tử.",
+    description: "Một chiếc đồng hồ quả quýt bằng đồng cũ kỹ. Kim giây quay ngược chiều kim đồng hồ và làm người cầm có cảm giác thời gian trôi chậm lại khoảng 5%.",
+    notes: "Cần ký xác nhận trước và sau mỗi lần kiểm tra định kỳ."
+  },
+  {
+    id: "XCP-002",
+    name: "Hành lang không có cửa ra",
+    cls: "Euclid",
+    danger: "Trung bình",
+    containment: "Niêm phong cửa vào tầng hầm số 4 bằng hai lớp thép. Chỉ cho phép đội trinh sát có dây dẫn an toàn đi vào.",
+    description: "Mỗi khi có người bước vào mà không mang theo vật phản quang, chiều dài hành lang kéo dài thêm tương ứng số bước chân đã đi.",
+    notes: "Đã ghi nhận 2 trường hợp mất tín hiệu liên lạc trong 14 phút."
+  },
+  {
+    id: "XCP-003",
+    name: "Tín hiệu radio lúc 03:17",
+    cls: "Keter",
+    danger: "Cao",
+    containment: "Duy trì trạm nhiễu sóng nền tại tần số 104.7 MHz. Nghiêm cấm ghi âm toàn bộ nội dung phát sóng khi chưa có sự cho phép của chỉ huy.",
+    description: "Đúng 03:17 mỗi đêm, một giọng nói không rõ nguồn gốc đọc danh sách tọa độ thực tế trong vòng 90 giây.",
+    notes: "Yêu cầu xác nhận chữ ký trực ban sau mỗi ca theo dõi."
   }
-  input.oninput=()=>{q=input.value;draw()};sel.onchange=()=>{c=sel.value;draw()};
-  tools.append(input,sel);view.append(tools,ul);draw();
-  view.append(el("h3","Các mức phân loại"));
-  CLASSES.forEach(x=>{const p=el("p");p.append(el("span",x,"cls"),": "+INFO[x]);view.append(p)});
-  view.append(el("p","Phân loại đo độ khó quản thúc, không phải độ nguy hiểm."));
-  view.append(el("h3","Các mức độ nguy hiểm"));
-  Object.entries(DANGER).forEach(([k,v])=>{const p=el("p");p.append(el("span",k,"cls"),": "+v);view.append(p)});
+];
+
+const $ = id => document.getElementById(id);
+const view = $("view"), form = $("add"), auth = $("auth");
+let items = [], editing = "", adminOn = false, q = "", c = "", armed = "";
+
+// Helpers
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
 }
-function render(){
-  if(!loaded)return;
-  const e=items.find(x=>x.id===location.hash.slice(1));
-  if(!e){
-    const typing=document.activeElement&&document.activeElement.type==="search";
-    list();if(typing)view.querySelector("input").focus();return;
+function badgeClass(cls) {
+  if (cls === "An toàn") return "b-safe";
+  if (cls === "Euclid") return "b-euclid";
+  if (cls === "Keter") return "b-keter";
+  return "b-unknown";
+}
+function stampClass(cls) {
+  if (cls === "An toàn") return "stamp safe";
+  if (cls === "Euclid") return "stamp euclid";
+  return "stamp";
+}
+const say = t => { $("msg").textContent = t || ""; };
+
+function loadItems() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_DATA));
+      return structuredClone(SEED_DATA);
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : structuredClone(SEED_DATA);
+  } catch {
+    return structuredClone(SEED_DATA);
   }
-  view.textContent="";
-  const back=el("a","Về danh sách","back");back.href="#";
-  view.append(back,el("h2",e.id),el("div",e.name),el("div",e.cls,"stamp"),el("p",INFO[e.cls]||""));
-  const dg=e.danger||"Chưa đánh giá";
-  if(e.img){const im=el("img","","photo");im.src="/_blob/"+encodeURIComponent(e.img);im.alt="Ảnh "+e.id;view.append(im)}
-  view.append(el("h3","Độ nguy hiểm: "+dg),el("p",DANGER[dg]||""));
-  [["Quy trình quản thúc",e.containment],["Mô tả",e.description],["Ghi chú",e.notes]].forEach(([h,t])=>view.append(el("h3",h),el("p",t||"Chưa có dữ liệu.")));
-  if(adminOn){
-    const del=el("button",armed===e.id?"Bấm lần nữa để xóa vĩnh viễn":"Xóa hồ sơ này");
-    del.onclick=async()=>{
-      if(armed!==e.id){armed=e.id;render();return}
-      try{await db.doc("entities/"+e.id).delete();if(e.img)assets?.delete(e.img).catch(()=>{});armed="";location.hash="";say("Đã xóa "+e.id)}
-      catch(err){say("Không xóa được. Thử lại.")}
+}
+function saveItems() {
+  items.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+// Theme
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  $("themeBtn").textContent = t === "dark" ? "Giao diện sáng" : "Giao diện tối";
+  localStorage.setItem(THEME_KEY, t);
+}
+$("themeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(cur);
+};
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+// Populate form selects
+CLASSES.forEach(x => form.cls.add(new Option(x, x)));
+Object.keys(DANGER).forEach(x => form.danger.add(new Option(x, x, x === "Chưa đánh giá", x === "Chưa đánh giá")));
+
+// Image compression to base64
+function readImageAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
     };
-    const pick=el("input"),lab=el("label",e.img?"Đổi ảnh ":"Thêm ảnh ");
-    pick.type="file";pick.accept="image/*";lab.append(pick);
-    pick.onchange=async()=>{
-      if(!pick.files[0])return;
-      try{
-        say("Đang tải ảnh…");const img=await upload(pick.files[0]);
-        await db.doc("entities/"+e.id).update({img});
-        if(e.img)assets.delete(e.img).catch(()=>{});
-        say("Đã lưu ảnh.");
-      }catch(err){say("Không tải được ảnh. Thử ảnh khác.")}
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// List view
+function renderList() {
+  view.textContent = "";
+  const tools = el("div", "", "tools");
+  const input = el("input");
+  input.type = "search";
+  input.placeholder = "Tìm mã số (XCP-001) hoặc tên thực thể...";
+  input.value = q;
+  input.setAttribute("aria-label", "Tìm thực thể");
+
+  const sel = el("select");
+  sel.setAttribute("aria-label", "Lọc theo phân loại");
+  sel.add(new Option("Tất cả phân loại", ""));
+  CLASSES.forEach(x => sel.add(new Option(x, x)));
+  sel.value = c;
+
+  const stats = el("div", "", "stats-row");
+  const ul = el("ul", "", "list");
+
+  function draw() {
+    ul.textContent = "";
+    const found = items.filter(e =>
+      (!c || e.cls === c) &&
+      (e.id + " " + e.name).toLowerCase().includes(q.toLowerCase())
+    );
+    const signedCount = items.filter(x => x.signature && x.signature.img).length;
+    stats.textContent = "";
+    stats.append(
+      el("span", `Tổng: ${items.length} hồ sơ`),
+      el("span", `Hiển thị: ${found.length}`),
+      el("span", `Đã ký xác nhận: ${signedCount}`)
+    );
+
+    if (!found.length) {
+      const empty = el("li", items.length ? "Không có hồ sơ nào khớp với bộ lọc." : "Kho lưu trữ hiện chưa có hồ sơ nào.");
+      empty.style.padding = "18px";
+      empty.style.color = "var(--mute)";
+      ul.append(empty);
+      return;
+    }
+
+    found.forEach(e => {
+      const li = el("li");
+      const a = el("a");
+      a.href = "#" + e.id;
+      a.append(
+        el("span", e.id, "e-id"),
+        el("span", e.name, "e-name")
+      );
+      const meta = el("div", "", "e-meta");
+      meta.append(el("span", e.cls, "badge " + badgeClass(e.cls)));
+      if (e.signature && e.signature.img) {
+        meta.append(el("span", "✓ Đã ký", "signed-pill"));
+      }
+      a.append(meta, el("span", "Độ nguy hiểm: " + (e.danger || "Chưa đánh giá"), "e-sub"));
+      li.append(a);
+      ul.append(li);
+    });
+  }
+
+  input.oninput = () => { q = input.value; draw(); };
+  sel.onchange = () => { c = sel.value; draw(); };
+  tools.append(input, sel);
+  view.append(tools, stats, ul);
+
+  // Legend
+  const legend = el("div", "", "legend-grid");
+  const boxCls = el("div", "", "legend-box");
+  boxCls.append(el("h3", "Các mức phân loại"));
+  CLASSES.forEach(x => {
+    const p = el("p");
+    p.append(el("strong", x + ": "), document.createTextNode(INFO[x]));
+    boxCls.append(p);
+  });
+  const boxDgr = el("div", "", "legend-box");
+  boxDgr.append(el("h3", "Các mức độ nguy hiểm"));
+  Object.entries(DANGER).forEach(([k, v]) => {
+    const p = el("p");
+    p.append(el("strong", k + ": "), document.createTextNode(v));
+    boxDgr.append(p);
+  });
+  legend.append(boxCls, boxDgr);
+  view.append(legend);
+}
+
+// Signature pad component
+function buildSignatureSection(entity) {
+  const sec = el("section", "", "sig-section");
+  sec.append(el("h3", "Chữ ký xác nhận hồ sơ", "section-head"));
+
+  // Existing signature display
+  if (entity.signature && entity.signature.img) {
+    const rec = el("div", "", "sig-record");
+    const info = el("div");
+    info.append(
+      el("span", "ĐÃ XÁC NHẬN", "sig-verified"),
+      el("div", `Người ký: ${entity.signature.signer || "Nhân sự không nêu tên"}`),
+      el("div", `Thời gian: ${entity.signature.at || "—"}`)
+    );
+    info.lastChild.style.fontSize = ".82rem";
+    info.lastChild.style.color = "var(--mute)";
+
+    const img = el("img");
+    img.src = entity.signature.img;
+    img.alt = "Chữ ký xác nhận " + entity.id;
+
+    rec.append(info, img);
+
+    if (adminOn) {
+      const clearSig = el("button", "Xóa chữ ký", "danger");
+      clearSig.type = "button";
+      clearSig.onclick = () => {
+        delete entity.signature;
+        saveItems();
+        say("Đã xóa chữ ký trên " + entity.id);
+        render();
+      };
+      rec.append(clearSig);
+    }
+    sec.append(rec);
+  }
+
+  // Drawing pad
+  const padNote = el("p", "Ký xác nhận trực tiếp bên dưới bằng chuột hoặc cảm ứng:");
+  padNote.style.fontSize = ".86rem";
+  padNote.style.color = "var(--mute)";
+  padNote.style.margin = "12px 0 4px";
+  sec.append(padNote);
+
+  const wrap = el("div", "", "sig-pad-wrap");
+  const canvas = el("canvas");
+  canvas.id = "sigCanvas";
+  canvas.width = 760;
+  canvas.height = 160;
+  const hint = el("div", "Vẽ chữ ký của bạn tại đây", "sig-hint");
+  wrap.append(canvas, hint);
+  sec.append(wrap);
+
+  const ctx = canvas.getContext("2d");
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#111827";
+
+  let drawing = false, hasInk = false;
+  function getPos(ev) {
+    const r = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / r.width;
+    const scaleY = canvas.height / r.height;
+    return { x: (ev.clientX - r.left) * scaleX, y: (ev.clientY - r.top) * scaleY };
+  }
+  canvas.addEventListener("pointerdown", ev => {
+    drawing = true;
+    hasInk = true;
+    hint.hidden = true;
+    canvas.setPointerCapture(ev.pointerId);
+    const p = getPos(ev);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  });
+  canvas.addEventListener("pointermove", ev => {
+    if (!drawing) return;
+    const p = getPos(ev);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  });
+  const stopDraw = () => { drawing = false; };
+  canvas.addEventListener("pointerup", stopDraw);
+  canvas.addEventListener("pointercancel", stopDraw);
+
+  const ctrl = el("div", "", "sig-controls");
+  const signerInput = el("input");
+  signerInput.placeholder = "Họ tên / Chức danh người ký";
+  signerInput.value = entity.signature?.signer || "";
+
+  const clearBtn = el("button", "Xóa nét vẽ");
+  clearBtn.type = "button";
+  clearBtn.onclick = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasInk = false;
+    hint.hidden = false;
+  };
+
+  const saveBtn = el("button", "Xác nhận & Lưu chữ ký", "primary");
+  saveBtn.type = "button";
+  saveBtn.onclick = () => {
+    if (!hasInk) {
+      say("Vui lòng vẽ chữ ký trước khi bấm xác nhận.");
+      return;
+    }
+    const signer = signerInput.value.trim() || "Nhân sự được cấp phép";
+    const now = new Date().toLocaleString("vi-VN");
+    entity.signature = {
+      signer,
+      at: now,
+      img: canvas.toDataURL("image/png")
     };
-    const fix=el("button","Sửa nội dung");fix.onclick=()=>startEdit(e);
-    const box=el("p");box.append(lab);view.append(box,fix," ",del);
+    saveItems();
+    say("Đã lưu chữ ký xác nhận cho " + entity.id);
+    render();
+  };
+
+  ctrl.append(signerInput, clearBtn, saveBtn);
+  sec.append(ctrl);
+  return sec;
+}
+
+// Detail view
+function renderDetail(e) {
+  view.textContent = "";
+  const back = el("a", "← Về danh sách hồ sơ");
+  back.href = "#";
+  back.style.fontWeight = "700";
+  back.style.color = "var(--ink)";
+  back.style.textDecoration = "none";
+
+  const top = el("div", "", "doc-top");
+  const left = el("div");
+  left.append(back, el("h2", e.id, "doc-id"), el("div", e.name, "doc-title"));
+  top.append(left, el("div", e.cls, stampClass(e.cls)));
+  view.append(top);
+
+  const dg = e.danger || "Chưa đánh giá";
+  const meta = el("div", "", "meta-box");
+  const m1 = el("div"); m1.append(el("strong", "Phân loại"), document.createTextNode(e.cls));
+  const m2 = el("div"); m2.append(el("strong", "Độ nguy hiểm"), document.createTextNode(dg));
+  const m3 = el("div"); m3.append(el("strong", "Tình trạng xác nhận"), document.createTextNode(e.signature?.img ? "Đã ký (" + e.signature.signer + ")" : "Chưa có chữ ký"));
+  meta.append(m1, m2, m3);
+  view.append(meta);
+
+  if (e.img) {
+    const im = el("img", "", "photo");
+    im.src = e.img;
+    im.alt = "Ảnh " + e.id;
+    view.append(im);
+  }
+
+  [["Quy trình quản thúc đặc biệt", e.containment], ["Mô tả thực thể", e.description], ["Ghi chú / Phụ lục", e.notes]].forEach(([h, t]) => {
+    view.append(el("h3", h, "section-head"), el("p", t || "Chưa có dữ liệu.", "pre"));
+  });
+
+  // Signature block
+  view.append(buildSignatureSection(e));
+
+  // Admin actions
+  if (adminOn) {
+    const act = el("div");
+    act.style.marginTop = "22px";
+    act.style.display = "flex";
+    act.style.gap = "8px";
+    act.style.flexWrap = "wrap";
+
+    const fix = el("button", "Sửa nội dung");
+    fix.onclick = () => startEdit(e);
+
+    const del = el("button", armed === e.id ? "Bấm lần nữa để xóa vĩnh viễn" : "Xóa hồ sơ này", "danger");
+    del.onclick = () => {
+      if (armed !== e.id) { armed = e.id; render(); return; }
+      items = items.filter(x => x.id !== e.id);
+      saveItems();
+      armed = "";
+      location.hash = "";
+      say("Đã xóa " + e.id);
+      render();
+    };
+    act.append(fix, del);
+    view.append(act);
   }
 }
-function stopEdit(){
-  editing="";form.reset();form.elements.id.readOnly=false;
-  form.querySelector("strong").textContent="Thêm thực thể";$("cancel").hidden=true;
+
+function render() {
+  const id = location.hash.slice(1);
+  const e = items.find(x => x.id === id);
+  if (!e) {
+    const typing = document.activeElement && document.activeElement.type === "search";
+    renderList();
+    if (typing) view.querySelector("input")?.focus();
+  } else {
+    renderDetail(e);
+  }
 }
-function startEdit(e){
-  stopEdit();editing=e.id;
-  form.elements.id.value=e.id;form.elements.id.readOnly=true;
-  ["name","cls","containment","description","notes"].forEach(k=>form.elements.namedItem(k).value=e[k]||"");
-  form.elements.danger.value=e.danger||"Chưa đánh giá";
-  form.querySelector("strong").textContent="Sửa hồ sơ "+e.id;$("cancel").hidden=false;
-  form.scrollIntoView();
+
+// Edit / Admin controls
+function stopEdit() {
+  editing = "";
+  form.reset();
+  form.elements.id.readOnly = false;
+  form.querySelector("strong").textContent = "THÊM / CHỈNH SỬA HỒ SƠ THỰC THỂ";
+  $("cancel").hidden = true;
 }
-$("cancel").onclick=stopEdit;
-addEventListener("hashchange",()=>{armed="";if(editing)stopEdit();render()});
-const auth=$("auth");
-function setAdmin(on){
-  adminOn=on;$("admin").hidden=!on;armed="";stopEdit();auth.hidden=true;auth.reset();
-  $("login").textContent=on?"Thoát admin":"Đăng nhập admin";say("");render();
+function startEdit(e) {
+  stopEdit();
+  editing = e.id;
+  form.elements.id.value = e.id;
+  form.elements.id.readOnly = true;
+  ["name", "cls", "containment", "description", "notes"].forEach(k => {
+    form.elements.namedItem(k).value = e[k] || "";
+  });
+  form.elements.danger.value = e.danger || "Chưa đánh giá";
+  form.querySelector("strong").textContent = "SỬA HỒ SƠ " + e.id;
+  $("cancel").hidden = false;
+  form.scrollIntoView({ behavior: "smooth" });
 }
-$("login").onclick=()=>{
-  if(adminOn)setAdmin(false);else auth.hidden=!auth.hidden;
+$("cancel").onclick = stopEdit;
+addEventListener("hashchange", () => { armed = ""; if (editing) stopEdit(); render(); });
+
+function setAdmin(on) {
+  adminOn = on;
+  $("admin").hidden = !on;
+  armed = "";
+  stopEdit();
+  auth.hidden = true;
+  auth.reset();
+  $("login").textContent = on ? "Thoát admin" : "Đăng nhập admin";
+  say(on ? "Đã đăng nhập quyền Admin." : "");
+  render();
+}
+$("login").onclick = () => {
+  if (adminOn) setAdmin(false);
+  else auth.hidden = !auth.hidden;
 };
-auth.onsubmit=async ev=>{
+auth.onsubmit = async ev => {
   ev.preventDefault();
-  const bytes=new TextEncoder().encode(auth.u.value.trim()+":"+auth.p.value);
-  const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");
-  if(hash!=="24fce66404a439a05ceb9324655c5b6f90f4a3cd388960aaf48604c3c8981b9b"){say("Sai tên đăng nhập hoặc mật khẩu.");return}
-  if(!db){say("Chưa kết nối được kho dữ liệu.");return}
-  if(!isAdmin){say("Đúng mật khẩu, nhưng tài khoản claude.ai này chưa có quyền Editor.");return}
+  const bytes = new TextEncoder().encode(auth.u.value.trim() + ":" + auth.p.value);
+  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
+    .map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hash !== ADMIN_HASH) {
+    say("Sai tên đăng nhập hoặc mật khẩu.");
+    return;
+  }
   setAdmin(true);
 };
-async function upload(file){
-  if(!assets||!file.type.startsWith("image/"))throw new Error("no upload");
-  return (await assets.upload(file)).id;
-}
-form.onsubmit=async ev=>{
+
+form.onsubmit = async ev => {
   ev.preventDefault();
-  const d=Object.fromEntries(new FormData(form)), id=d.id.trim().toUpperCase();delete d.id;delete d.photo;
-  if(!editing&&items.some(x=>x.id===id)){say(id+" đã tồn tại. Chọn mã khác.");return}
-  const file=form.photo.files[0], btn=form.querySelector("button");btn.disabled=true;
-  try{if(file){say("Đang tải ảnh…");d.img=await upload(file)}const ref=db.doc("entities/"+id);
-    if(editing){const old=items.find(x=>x.id===id)?.img;await ref.update(d);if(d.img&&old)assets.delete(old).catch(()=>{})}
-    else await ref.set(d);
-    stopEdit();say("Đã lưu "+id)}
-  catch(err){say("Không lưu được. Thử lại.")}
-  btn.disabled=false;
+  const d = Object.fromEntries(new FormData(form));
+  const id = d.id.trim().toUpperCase();
+  delete d.id; delete d.photo;
+  if (!editing && items.some(x => x.id === id)) {
+    say(id + " đã tồn tại. Chọn mã khác.");
+    return;
+  }
+  const file = form.photo.files[0];
+  let imgData = editing ? (items.find(x => x.id === editing)?.img || "") : "";
+  if (file) {
+    try { imgData = await readImageAsDataURL(file); }
+    catch { say("Không đọc được ảnh."); return; }
+  }
+  const existingSig = editing ? items.find(x => x.id === editing)?.signature : undefined;
+  const record = { id, ...d, ...(imgData ? { img: imgData } : {}), ...(existingSig ? { signature: existingSig } : {}) };
+  if (editing) {
+    items = items.map(x => x.id === editing ? record : x);
+  } else {
+    items.push(record);
+  }
+  saveItems();
+  stopEdit();
+  say("Đã lưu " + id);
+  render();
 };
-(async()=>{
-  const use=async n=>window.claude?await window.claude.use(n):null;
-  const [d,user,a]=await Promise.all([use("db"),use("user"),use("assets")]);
-  assets=a;
-  db=d;isAdmin=(await user?.canEdit())??false;
-  if(!db){view.textContent="Không tải được hồ sơ. Hãy đăng nhập claude.ai rồi mở lại trang.";return}
-  db.collection("entities").onSnapshot(s=>{
-    items=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
-    loaded=true;render();
-  },()=>{view.textContent="Không tải được hồ sơ. Hãy mở lại trang."});
-})();
+
+// Backup export / import
+$("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "xcp-archive-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  say("Đã tải xuống file sao lưu JSON.");
+};
+$("importInput").onchange = ev => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data)) throw new Error();
+      items = data;
+      saveItems();
+      say("Đã nhập " + items.length + " hồ sơ.");
+      render();
+    } catch {
+      say("File JSON không hợp lệ.");
+    }
+  };
+  reader.readAsText(file);
+};
+
+// Init
+items = loadItems();
+render();
 </script>
 </body>
 </html>
